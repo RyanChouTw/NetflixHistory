@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
+	// 設置頁面標題
+	document.getElementById('header-title').textContent = chrome.i18n.getMessage('netflixHistory');
+	
 	const result = await chrome.storage.local.get(['netflixHistory', 'lastPlayedId']);
 	const history = result.netflixHistory || [];
 	const lastPlayedId = result.lastPlayedId;
@@ -16,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 	};
 
 	if (history.length === 0) {
-		container.innerHTML = '<div class="empty-message">尚無觀看紀錄</div>';
+		container.innerHTML = `<div class="empty-message">${chrome.i18n.getMessage('noViewingHistory')}</div>`;
 		return;
 	}
 
@@ -69,8 +72,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 			window.close();
 		} catch (error) {
 			hideLoading();
-			console.error('播放影片時發生錯誤:', error);
-			showToast('播放影片時發生錯誤，請稍後再試');
+			console.error(chrome.i18n.getMessage('playVideoError'), error);
+			showToast(chrome.i18n.getMessage('playVideoError'));
 		}
 	}
 
@@ -94,7 +97,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 		div.dataset.videoId = item.id;
 
 		div.innerHTML = `
-			<div class="thumbnail-container" role="button" title="播放影片">
+			<div class="thumbnail-container" role="button" title="${chrome.i18n.getMessage('playVideo')}">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#e50914">
 					<path d="M8 5v14l11-7z"/>
 				</svg>
@@ -118,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 	// 錯誤處理
 	window.addEventListener('error', (event) => {
 		hideLoading();
-		showToast('發生錯誤，請重新整理後再試');
+		showToast(chrome.i18n.getMessage('generalError'));
 		console.error('Popup error:', event.error);
 	});
 });

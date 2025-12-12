@@ -1,0 +1,59 @@
+{
+  "extensionName": {
+    "message": "Netflix History Tracker"
+  },
+  "extensionDescription": {
+    "message": "追蹤 Netflix 觀看紀錄"
+  },
+  "netflixHistory": {
+    "message": "Netflix History"
+  },
+  "noViewingHistory": {
+    "message": "尚無觀看紀錄"
+  },
+  "playVideo": {
+    "message": "播放影片"
+  },
+  "playVideoError": {
+    "message": "播放影片時發生錯誤，請稍後再試"
+  },
+  "generalError": {
+    "message": "發生錯誤，請重新整理後再試"
+  },
+  "initializationFailed": {
+    "message": "初始化失敗"
+  },
+  "extensionInactive": {
+    "message": "擴充功能已失效"
+  },
+  "getVideoInfoFailed": {
+    "message": "取得影片資訊失敗"
+  },
+  "videoInfoSaved": {
+    "message": "影片資訊已儲存"
+  },
+  "saveVideoInfoFailed": {
+    "message": "儲存影片資訊失敗"
+  },
+  "startCapturingNetflixInfo": {
+    "message": "開始擷取 Netflix 資訊..."
+  },
+  "captureInfoError": {
+    "message": "擷取資訊時發生錯誤"
+  },
+  "urlChangedToWatchPage": {
+    "message": "URL 已變更至觀看頁面"
+  },
+  "newVideoPlayDetected": {
+    "message": "檢測到新的影片播放"
+  },
+  "videoPlayEventDetected": {
+    "message": "檢測到影片播放事件"
+  },
+  "initialPageIsWatchPage": {
+    "message": "初始頁面為觀看頁面"
+  },
+  "cleanupResources": {
+    "message": "清理資源..."
+  }
+}

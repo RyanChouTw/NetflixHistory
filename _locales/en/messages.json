@@ -1,0 +1,59 @@
+{
+  "extensionName": {
+    "message": "Netflix History Tracker"
+  },
+  "extensionDescription": {
+    "message": "Track your Netflix viewing history"
+  },
+  "netflixHistory": {
+    "message": "Netflix History"
+  },
+  "noViewingHistory": {
+    "message": "No viewing history available"
+  },
+  "playVideo": {
+    "message": "Play video"
+  },
+  "playVideoError": {
+    "message": "Error playing video, please try again later"
+  },
+  "generalError": {
+    "message": "An error occurred, please refresh and try again"
+  },
+  "initializationFailed": {
+    "message": "Initialization failed"
+  },
+  "extensionInactive": {
+    "message": "Extension is inactive"
+  },
+  "getVideoInfoFailed": {
+    "message": "Failed to get video information"
+  },
+  "videoInfoSaved": {
+    "message": "Video information saved"
+  },
+  "saveVideoInfoFailed": {
+    "message": "Failed to save video information"
+  },
+  "startCapturingNetflixInfo": {
+    "message": "Starting to capture Netflix information..."
+  },
+  "captureInfoError": {
+    "message": "Error occurred while capturing information"
+  },
+  "urlChangedToWatchPage": {
+    "message": "URL changed to watch page"
+  },
+  "newVideoPlayDetected": {
+    "message": "New video play detected"
+  },
+  "videoPlayEventDetected": {
+    "message": "Video play event detected"
+  },
+  "initialPageIsWatchPage": {
+    "message": "Initial page is watch page"
+  },
+  "cleanupResources": {
+    "message": "Cleaning up resources..."
+  }
+}

@@ -1,8 +1,9 @@
 {
     "manifest_version": 3,
-    "name": "Netflix History Tracker",
+    "name": "__MSG_extensionName__",
     "version": "1.0",
-    "description": "追蹤 Netflix 觀看紀錄",
+    "description": "__MSG_extensionDescription__",
+    "default_locale": "zh_TW",
     "permissions": [
       "storage",
       "tabs",

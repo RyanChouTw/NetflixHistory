@@ -13,7 +13,7 @@ class NetflixTracker {
             this.setupObserver();
             this.checkInitialPage();
         } catch (error) {
-            console.error('初始化失敗:', error);
+            console.error(chrome.i18n.getMessage('initializationFailed'), error);
             this.cleanup();
         }
     }
@@ -24,7 +24,7 @@ class NetflixTracker {
             return true;
         } catch (error) {
             this.isActive = false;
-            throw new Error('擴充功能已失效');
+            throw new Error(chrome.i18n.getMessage('extensionInactive'));
         }
     }
 
@@ -66,7 +66,7 @@ class NetflixTracker {
             console.log('Video info found:', { title, videoId, thumbnail }); // 除錯用
             return { title, videoId, thumbnail, url };
         } catch (error) {
-            console.error('取得影片資訊失敗:', error);
+            console.error(chrome.i18n.getMessage('getVideoInfoFailed'), error);
             return null;
         }
     }
@@ -85,9 +85,9 @@ class NetflixTracker {
                     timestamp: Date.now()
                 }
             });
-            console.log('影片資訊已儲存');
+            console.log(chrome.i18n.getMessage('videoInfoSaved'));
         } catch (error) {
-            console.error('儲存影片資訊失敗:', error);
+            console.error(chrome.i18n.getMessage('saveVideoInfoFailed'), error);
             this.isActive = false;
             this.cleanup();
         }
@@ -96,7 +96,7 @@ class NetflixTracker {
     captureNetflixInfo() {
         if (!this.isActive) return;
 
-        console.log('開始擷取 Netflix 資訊...');
+        console.log(chrome.i18n.getMessage('startCapturingNetflixInfo'));
         let attempts = 0;
         const maxAttempts = 15; // 增加嘗試次數
 
@@ -119,7 +119,7 @@ class NetflixTracker {
                     }
                 }
             } catch (error) {
-                console.error('擷取資訊時發生錯誤:', error);
+                console.error(chrome.i18n.getMessage('captureInfoError'), error);
                 clearInterval(this.checkInfoInterval);
             }
 
@@ -146,7 +146,7 @@ class NetflixTracker {
             if (this.currentUrl !== location.href) {
                 this.currentUrl = location.href;
                 if (this.currentUrl.includes('netflix.com/watch/')) {
-                    console.log('URL 已變更至觀看頁面');
+                    console.log(chrome.i18n.getMessage('urlChangedToWatchPage'));
                     this.captureNetflixInfo();
                 }
             }
@@ -159,7 +159,7 @@ class NetflixTracker {
                     this.currentUrl.split('/watch/')[1].split('?')[0] : null;
                 
                 if (currentVideoId && !this.lastRecordedVideoId || this.lastRecordedVideoId !== currentVideoId) {
-                    console.log('檢測到新的影片播放');
+                    console.log(chrome.i18n.getMessage('newVideoPlayDetected'));
                     this.lastRecordedVideoId = currentVideoId;
                     this.captureNetflixInfo();
                 }
@@ -176,7 +176,7 @@ class NetflixTracker {
         // 增加對播放事件的直接監聽
         document.addEventListener('play', (event) => {
             if (event.target.tagName === 'VIDEO' && location.href.includes('netflix.com/watch/')) {
-                console.log('檢測到影片播放事件');
+                console.log(chrome.i18n.getMessage('videoPlayEventDetected'));
                 setTimeout(() => this.captureNetflixInfo(), 1000);
             }
         }, true);
@@ -184,13 +184,13 @@ class NetflixTracker {
 
     checkInitialPage() {
         if (location.href.includes('netflix.com/watch/')) {
-            console.log('初始頁面為觀看頁面');
+            console.log(chrome.i18n.getMessage('initialPageIsWatchPage'));
             this.captureNetflixInfo();
         }
     }
 
     cleanup() {
-        console.log('清理資源...');
+        console.log(chrome.i18n.getMessage('cleanupResources'));
         if (this.observer) {
             this.observer.disconnect();
             this.observer = null;
