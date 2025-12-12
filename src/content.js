@@ -158,7 +158,7 @@ class NetflixTracker {
                 const currentVideoId = this.currentUrl.includes('/watch/') ? 
                     this.currentUrl.split('/watch/')[1].split('?')[0] : null;
                 
-                if (currentVideoId && !this.lastRecordedVideoId || this.lastRecordedVideoId !== currentVideoId) {
+                if (currentVideoId && (!this.lastRecordedVideoId || this.lastRecordedVideoId !== currentVideoId)) {
                     console.log(chrome.i18n.getMessage('newVideoPlayDetected'));
                     this.lastRecordedVideoId = currentVideoId;
                     this.captureNetflixInfo();
@@ -190,7 +190,11 @@ class NetflixTracker {
     }
 
     cleanup() {
-        console.log(chrome.i18n.getMessage('cleanupResources'));
+        try {
+            console.log(chrome.i18n.getMessage('cleanupResources'));
+        } catch (error) {
+            console.log('Cleaning up resources...');
+        }
         if (this.observer) {
             this.observer.disconnect();
             this.observer = null;
