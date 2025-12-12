@@ -29,6 +29,9 @@ desktop.ini
 *.swp
 *.swo
 
+# Claude Code 配置檔案
+.claude/
+
 # 備份檔案
 *.bak
 *~
