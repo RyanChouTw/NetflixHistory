@@ -26,15 +26,15 @@
         "48": "icons/netflix_history_48.png",
         "128": "icons/netflix_history_128.png"
       },
-      "default_popup": "popup.html"
+      "default_popup": "src/popup.html"
     },
     "background": {
-      "service_worker": "background.js"
+      "service_worker": "src/background.js"
     },
     "content_scripts": [
       {
         "matches": ["https://www.netflix.com/*"],
-        "js": ["content.js"]
+        "js": ["src/content.js"]
       }
     ]
   }

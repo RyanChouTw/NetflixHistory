@@ -4,6 +4,7 @@ class NetflixTracker {
         this.checkInfoInterval = null;
         this.currentUrl = location.href;
         this.isActive = true;
+        this.lastRecordedVideoId = null;
     }
 
     async init() {
@@ -38,8 +39,26 @@ class NetflixTracker {
 
             // 取得影片ID和URL
             const url = location.href;
-            const videoId = url.includes('/watch/') ? 
-                url.split('/watch/')[1].split('?')[0] : null;
+            let videoId = null;
+
+            // 首先嘗試從 URL 參數中提取真實的影片 ID
+            const urlParams = new URLSearchParams(url.split('?')[1] || '');
+            const tctxParam = urlParams.get('tctx');
+            
+            if (tctxParam) {
+                // 從 tctx 參數中提取 Video:ID
+                const videoMatch = tctxParam.match(/Video(?:%3A|:)(\d+)/);
+                if (videoMatch && videoMatch[1]) {
+                    videoId = videoMatch[1];
+                    console.log('從 tctx 參數中找到影片 ID:', videoId);
+                }
+            }
+
+            // 如果從參數中找不到，則使用 URL 路徑中的 ID
+            if (!videoId && url.includes('/watch/')) {
+                videoId = url.split('/watch/')[1].split('?')[0];
+                console.log('從 URL 路徑中找到影片 ID:', videoId);
+            }
 
             // 使用通用的播放圖示
             const thumbnail = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNTA5MTQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCI+PC9jaXJjbGU+PHBvbHlnb24gcG9pbnRzPSIxMCA4IDE2IDEyIDEwIDE2IDEwIDgiPjwvcG9seWdvbj48L3N2Zz4=';
@@ -131,12 +150,36 @@ class NetflixTracker {
                     this.captureNetflixInfo();
                 }
             }
+
+            // 檢測播放按鈕點擊後的播放狀態變化
+            const videoElement = document.querySelector('video');
+            if (videoElement && !videoElement.paused && location.href.includes('netflix.com/watch/')) {
+                // 如果發現正在播放影片，且之前沒有記錄這個影片，就記錄它
+                const currentVideoId = this.currentUrl.includes('/watch/') ? 
+                    this.currentUrl.split('/watch/')[1].split('?')[0] : null;
+                
+                if (currentVideoId && !this.lastRecordedVideoId || this.lastRecordedVideoId !== currentVideoId) {
+                    console.log('檢測到新的影片播放');
+                    this.lastRecordedVideoId = currentVideoId;
+                    this.captureNetflixInfo();
+                }
+            }
         });
 
         this.observer.observe(document.body, { 
             subtree: true, 
-            childList: true 
+            childList: true,
+            attributes: true,
+            attributeFilter: ['src', 'class']
         });
+
+        // 增加對播放事件的直接監聽
+        document.addEventListener('play', (event) => {
+            if (event.target.tagName === 'VIDEO' && location.href.includes('netflix.com/watch/')) {
+                console.log('檢測到影片播放事件');
+                setTimeout(() => this.captureNetflixInfo(), 1000);
+            }
+        }, true);
     }
 
     checkInitialPage() {

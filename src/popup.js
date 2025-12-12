@@ -102,7 +102,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 			<div class="info">
 				<h3>${item.title}</h3>
 				<div class="item-footer">
-					<a href="${item.url}">觀看影片</a>
 					<span class="timestamp">${formatDateTime(item.timestamp)}</span>
 				</div>
 			</div>
@@ -110,12 +109,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 		const playButton = div.querySelector('.thumbnail-container');
 		playButton.addEventListener('click', () => {
-			playVideo(item.url, item.id);
-		});
-
-		const watchLink = div.querySelector('.info a');
-		watchLink.addEventListener('click', (e) => {
-			e.preventDefault();
 			playVideo(item.url, item.id);
 		});
 
