@@ -32,10 +32,36 @@ class NetflixTracker {
         if (!this.isActive) return null;
 
         try {
-            // 取得標題
-            const titleElement = document.querySelector('[data-uia="video-title"]') || 
-                               document.querySelector('.video-title h4');
-            const title = titleElement?.textContent?.trim();
+            console.log('開始抓取影片資訊，當前URL:', location.href);
+            
+            // 取得標題 - 嘗試多種選擇器
+            const titleSelectors = [
+                '[data-uia="video-title"]',
+                '.video-title h4',
+                '.video-title',
+                'h1[data-uia="title-field"]',
+                '.previewModal--player .video-title',
+                '.episode-title',
+                '.fallback-text'
+            ];
+            
+            let titleElement = null;
+            let title = null;
+            
+            for (const selector of titleSelectors) {
+                titleElement = document.querySelector(selector);
+                if (titleElement) {
+                    title = titleElement.textContent?.trim();
+                    if (title) {
+                        console.log(`找到標題 (${selector}):`, title);
+                        break;
+                    }
+                }
+            }
+            
+            if (!title) {
+                console.log('警告：嘗試了所有選擇器都未找到標題');
+            }
 
             // 取得影片ID和URL
             const url = location.href;
@@ -44,10 +70,12 @@ class NetflixTracker {
             // 首先嘗試從 URL 參數中提取真實的影片 ID
             const urlParams = new URLSearchParams(url.split('?')[1] || '');
             const tctxParam = urlParams.get('tctx');
+            console.log('tctx參數:', tctxParam);
             
             if (tctxParam) {
                 // 從 tctx 參數中提取 Video:ID
                 const videoMatch = tctxParam.match(/Video(?:%3A|:)(\d+)/);
+                console.log('Video匹配結果:', videoMatch);
                 if (videoMatch && videoMatch[1]) {
                     videoId = videoMatch[1];
                     console.log('從 tctx 參數中找到影片 ID:', videoId);
@@ -63,7 +91,16 @@ class NetflixTracker {
             // 使用通用的播放圖示
             const thumbnail = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNTA5MTQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCI+PC9jaXJjbGU+PHBvbHlnb24gcG9pbnRzPSIxMCA4IDE2IDEyIDEwIDE2IDEwIDgiPjwvcG9seWdvbj48L3N2Zz4=';
 
-            console.log('Video info found:', { title, videoId, thumbnail }); // 除錯用
+            console.log('Video info found:', { title, videoId, thumbnail });
+            
+            // 檢查是否成功取得必要資訊
+            if (!title) {
+                console.log('警告：未找到影片標題');
+            }
+            if (!videoId) {
+                console.log('警告：未找到影片ID');
+            }
+            
             return { title, videoId, thumbnail, url };
         } catch (error) {
             console.error(chrome.i18n.getMessage('getVideoInfoFailed'), error);
