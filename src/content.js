@@ -95,6 +95,12 @@ class NetflixTracker {
 
     captureNetflixInfo() {
         if (!this.isActive) return;
+        
+        // 如果已經在運行，就不要重複啟動
+        if (this.checkInfoInterval) {
+            console.log('Already capturing info, skipping...');
+            return;
+        }
 
         console.log(chrome.i18n.getMessage('startCapturingNetflixInfo'));
         let attempts = 0;
@@ -103,6 +109,7 @@ class NetflixTracker {
         this.checkInfoInterval = setInterval(async () => {
             if (!this.isActive || attempts >= maxAttempts) {
                 clearInterval(this.checkInfoInterval);
+                this.checkInfoInterval = null;
                 return;
             }
 
@@ -114,10 +121,12 @@ class NetflixTracker {
                     await this.saveVideoInfo(videoInfo);
                     // 成功取得標題和影片ID後立即停止
                     clearInterval(this.checkInfoInterval);
+                    this.checkInfoInterval = null;
                 }
             } catch (error) {
                 console.error(chrome.i18n.getMessage('captureInfoError'), error);
                 clearInterval(this.checkInfoInterval);
+                this.checkInfoInterval = null;
             }
 
             attempts++;
@@ -127,6 +136,7 @@ class NetflixTracker {
         setTimeout(() => {
             if (this.checkInfoInterval) {
                 clearInterval(this.checkInfoInterval);
+                this.checkInfoInterval = null;
             }
         }, 15000);
     }
