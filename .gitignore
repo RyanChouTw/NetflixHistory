@@ -35,3 +35,4 @@ desktop.ini
 # 備份檔案
 *.bak
 *~
+/releases/

@@ -1,41 +1,33 @@
 {
-    "manifest_version": 3,
-    "name": "__MSG_extensionName__",
-    "version": "1.1",
-    "description": "__MSG_extensionDescription__",
-    "default_locale": "zh_TW",
-    "permissions": [
-      "storage",
-      "tabs",
-      "activeTab"
-    ],
-    "host_permissions": [
-      "https://www.netflix.com/*",
-      "https://*.nflxso.net/*",
-      "https://*.nflxext.com/*"
-    ],
-    "icons": {
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "version": "1.1.2",
+  "description": "__MSG_description__",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://www.netflix.com/*"],
+  "icons": {
+    "16": "icons/netflix_history_16.png",
+    "32": "icons/netflix_history_32.png",
+    "48": "icons/netflix_history_48.png",
+    "128": "icons/netflix_history_128.png"
+  },
+  "action": {
+    "default_icon": {
       "16": "icons/netflix_history_16.png",
       "32": "icons/netflix_history_32.png",
       "48": "icons/netflix_history_48.png",
       "128": "icons/netflix_history_128.png"
     },
-    "action": {
-      "default_icon": {
-        "16": "icons/netflix_history_16.png",
-        "32": "icons/netflix_history_32.png",
-        "48": "icons/netflix_history_48.png",
-        "128": "icons/netflix_history_128.png"
-      },
-      "default_popup": "src/popup.html"
-    },
-    "background": {
-      "service_worker": "src/background.js"
-    },
-    "content_scripts": [
-      {
-        "matches": ["https://www.netflix.com/*"],
-        "js": ["src/content.js"]
-      }
-    ]
-  }
+    "default_popup": "src/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["src/history.js", "src/content.js"]
+    }
+  ],
+  "default_locale": "en"
+}

@@ -1,271 +1,126 @@
-class NetflixTracker {
-    constructor() {
-        this.observer = null;
-        this.checkInfoInterval = null;
-        this.currentUrl = location.href;
-        this.isActive = true;
-        this.lastRecordedVideoId = null;
-    }
+const { videoId, coverURL } = globalThis.NetflixHistory;
+let activeId;
+let pending;
+let stopProgress;
+let generation = 0;
 
-    async init() {
-        try {
-            await this.checkExtensionStatus();
-            this.setupObserver();
-            this.checkInitialPage();
-        } catch (error) {
-            console.error(chrome.i18n.getMessage('initializationFailed'), error);
-            this.cleanup();
-        }
-    }
-
-    async checkExtensionStatus() {
-        try {
-            await chrome.runtime.sendMessage({ type: 'PING' });
-            return true;
-        } catch (error) {
-            this.isActive = false;
-            throw new Error(chrome.i18n.getMessage('extensionInactive'));
-        }
-    }
-
-    async getVideoInfo() {
-        if (!this.isActive) return null;
-
-        try {
-            console.log('開始抓取影片資訊，當前URL:', location.href);
-            
-            // 取得標題 - 嘗試多種選擇器
-            const titleSelectors = [
-                '[data-uia="video-title"]',
-                '.video-title h4',
-                '.video-title',
-                'h1[data-uia="title-field"]',
-                '.previewModal--player .video-title',
-                '.episode-title',
-                '.fallback-text'
-            ];
-            
-            let titleElement = null;
-            let title = null;
-            
-            for (const selector of titleSelectors) {
-                titleElement = document.querySelector(selector);
-                if (titleElement) {
-                    title = titleElement.textContent?.trim();
-                    if (title) {
-                        console.log(`找到標題 (${selector}):`, title);
-                        break;
-                    }
-                }
-            }
-            
-            if (!title) {
-                console.log('警告：嘗試了所有選擇器都未找到標題');
-            }
-
-            // 取得影片ID和URL
-            const url = location.href;
-            let videoId = null;
-
-            // 首先嘗試從 URL 參數中提取真實的影片 ID
-            const urlParams = new URLSearchParams(url.split('?')[1] || '');
-            const tctxParam = urlParams.get('tctx');
-            console.log('tctx參數:', tctxParam);
-            
-            if (tctxParam) {
-                // 從 tctx 參數中提取 Video:ID
-                const videoMatch = tctxParam.match(/Video(?:%3A|:)(\d+)/);
-                console.log('Video匹配結果:', videoMatch);
-                if (videoMatch && videoMatch[1]) {
-                    videoId = videoMatch[1];
-                    console.log('從 tctx 參數中找到影片 ID:', videoId);
-                }
-            }
-
-            // 如果從參數中找不到，則使用 URL 路徑中的 ID
-            if (!videoId && url.includes('/watch/')) {
-                videoId = url.split('/watch/')[1].split('?')[0];
-                console.log('從 URL 路徑中找到影片 ID:', videoId);
-            }
-
-            // 使用通用的播放圖示
-            const thumbnail = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNTA5MTQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCI+PC9jaXJjbGU+PHBvbHlnb24gcG9pbnRzPSIxMCA4IDE2IDEyIDEwIDE2IDEwIDgiPjwvcG9seWdvbj48L3N2Zz4=';
-
-            console.log('Video info found:', { title, videoId, thumbnail });
-            
-            // 檢查是否成功取得必要資訊
-            if (!title) {
-                console.log('警告：未找到影片標題');
-            }
-            if (!videoId) {
-                console.log('警告：未找到影片ID');
-            }
-            
-            return { title, videoId, thumbnail, url };
-        } catch (error) {
-            console.error(chrome.i18n.getMessage('getVideoInfoFailed'), error);
-            return null;
-        }
-    }
-
-    async saveVideoInfo(videoInfo) {
-        if (!this.isActive || !videoInfo) return;
-
-        try {
-            await chrome.runtime.sendMessage({
-                type: 'SAVE_NETFLIX_HISTORY',
-                data: {
-                    id: videoInfo.videoId,
-                    title: videoInfo.title,
-                    thumbnail: videoInfo.thumbnail,
-                    url: videoInfo.url,
-                    timestamp: Date.now()
-                }
-            });
-            console.log(chrome.i18n.getMessage('videoInfoSaved'));
-        } catch (error) {
-            console.error(chrome.i18n.getMessage('saveVideoInfoFailed'), error);
-            this.isActive = false;
-            this.cleanup();
-        }
-    }
-
-    captureNetflixInfo() {
-        if (!this.isActive) return;
-        
-        // 如果已經在運行，就不要重複啟動
-        if (this.checkInfoInterval) {
-            console.log('Already capturing info, skipping...');
-            return;
-        }
-
-        console.log(chrome.i18n.getMessage('startCapturingNetflixInfo'));
-        let attempts = 0;
-        const maxAttempts = 15; // 增加嘗試次數
-
-        this.checkInfoInterval = setInterval(async () => {
-            if (!this.isActive || attempts >= maxAttempts) {
-                clearInterval(this.checkInfoInterval);
-                this.checkInfoInterval = null;
-                return;
-            }
-
-            try {
-                const videoInfo = await this.getVideoInfo();
-                console.log('Found info:', videoInfo); // 除錯用
-
-                if (videoInfo?.title && videoInfo?.videoId) {
-                    await this.saveVideoInfo(videoInfo);
-                    // 成功取得標題和影片ID後立即停止
-                    clearInterval(this.checkInfoInterval);
-                    this.checkInfoInterval = null;
-                }
-            } catch (error) {
-                console.error(chrome.i18n.getMessage('captureInfoError'), error);
-                clearInterval(this.checkInfoInterval);
-                this.checkInfoInterval = null;
-            }
-
-            attempts++;
-        }, 1000);
-
-        // 延長總等待時間到 15 秒
-        setTimeout(() => {
-            if (this.checkInfoInterval) {
-                clearInterval(this.checkInfoInterval);
-                this.checkInfoInterval = null;
-            }
-        }, 15000);
-    }
-
-    setupObserver() {
-        if (!this.isActive) return;
-
-        this.observer = new MutationObserver(() => {
-            if (!this.isActive) {
-                this.cleanup();
-                return;
-            }
-
-            if (this.currentUrl !== location.href) {
-                this.currentUrl = location.href;
-                if (this.currentUrl.includes('netflix.com/watch/')) {
-                    console.log(chrome.i18n.getMessage('urlChangedToWatchPage'));
-                    this.captureNetflixInfo();
-                }
-            }
-
-            // 檢測播放按鈕點擊後的播放狀態變化
-            // 只在觀看頁面(/watch/)才檢測影片播放
-            if (location.href.includes('netflix.com/watch/')) {
-                const videoElement = document.querySelector('video');
-                if (videoElement && !videoElement.paused) {
-                    // 如果發現正在播放影片，且之前沒有記錄這個影片，就記錄它
-                    const currentVideoId = this.currentUrl.includes('/watch/') ? 
-                        this.currentUrl.split('/watch/')[1].split('?')[0] : null;
-                    
-                    if (currentVideoId && (!this.lastRecordedVideoId || this.lastRecordedVideoId !== currentVideoId)) {
-                        console.log(chrome.i18n.getMessage('newVideoPlayDetected'));
-                        this.lastRecordedVideoId = currentVideoId;
-                        this.captureNetflixInfo();
-                    }
-                }
-            }
-        });
-
-        this.observer.observe(document.body, { 
-            subtree: true, 
-            childList: true,
-            attributes: true,
-            attributeFilter: ['src', 'class']
-        });
-
-        // 增加對播放事件的直接監聽
-        document.addEventListener('play', (event) => {
-            if (event.target.tagName === 'VIDEO' && location.href.includes('netflix.com/watch/')) {
-                console.log(chrome.i18n.getMessage('videoPlayEventDetected'));
-                setTimeout(() => this.captureNetflixInfo(), 1000);
-            }
-        }, true);
-    }
-
-    checkInitialPage() {
-        if (location.href.includes('netflix.com/watch/')) {
-            console.log(chrome.i18n.getMessage('initialPageIsWatchPage'));
-            this.captureNetflixInfo();
-        }
-    }
-
-    cleanup() {
-        try {
-            console.log(chrome.i18n.getMessage('cleanupResources'));
-        } catch (error) {
-            console.log('Cleaning up resources...');
-        }
-        if (this.observer) {
-            this.observer.disconnect();
-            this.observer = null;
-        }
-        if (this.checkInfoInterval) {
-            clearInterval(this.checkInfoInterval);
-            this.checkInfoInterval = null;
-        }
-        this.isActive = false;
-    }
+function player() {
+  const players = Array.from(document.querySelectorAll('video'));
+  return (
+    players.find((v) => !v.paused && v.duration > 0) ?? (players.length === 1 ? players[0] : null)
+  );
 }
 
-// 初始化追蹤器
-const tracker = new NetflixTracker();
-tracker.init().catch(console.error);
+function details(id) {
+  const root =
+    document.querySelector('[data-uia="video-title"]') ?? document.querySelector('.video-title');
+  const heading = root?.querySelector('h4,h2,[data-uia="title"]') ?? root;
+  const title = heading?.textContent.trim();
+  if (!title) return null;
+  const parts = Array.from(
+    root.querySelectorAll(
+      '[data-uia="season-number"],[data-uia="episode-number"],[data-uia="episode-title"],span,h3',
+    ),
+  )
+    .filter((el) => !heading.contains(el) && !el.querySelector('span'))
+    .map((el) => el.textContent.trim())
+    .filter((text) => text && text !== title);
+  const episode = globalThis.NetflixHistory.episodeLabel(parts);
+  const meta = document.querySelector('meta[property="og:url"]')?.content;
+  const candidates = [
+    player()?.poster,
+    document.querySelector('[data-uia="video-poster"] img,img[data-uia="video-poster"]')?.src,
+    ...Array.from(document.querySelectorAll('a[href*="/watch/' + id + '"] img'))
+      .filter((img) => videoId(img.closest('a').href) === id)
+      .map((img) => img.src),
+  ];
+  if (videoId(meta) === id)
+    candidates.push(document.querySelector('meta[property="og:image"]')?.content);
+  const cover = candidates.map(coverURL).find(Boolean);
+  return { id, title, url: location.href, episode, cover };
+}
 
-// 處理擴充功能被停用的情況
-window.addEventListener('beforeunload', () => {
-    tracker.cleanup();
-});
-
-// 處理頁面隱藏時的清理
-document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
-        tracker.cleanup();
+function follow(id, timestamp) {
+  let last = Date.now();
+  let previous;
+  let source = player();
+  function save(force = false) {
+    const video = source;
+    if (
+      !video ||
+      !Number.isFinite(video.duration) ||
+      video.duration <= 0 ||
+      !Number.isFinite(video.currentTime)
+    )
+      return;
+    if (!force && Date.now() - last < 30000) return;
+    const progress = Math.min(1, Math.max(0, video.currentTime / video.duration));
+    if (previous === progress || (!progress && video.paused && previous === undefined)) return;
+    last = Date.now();
+    previous = progress;
+    chrome.runtime
+      .sendMessage({ type: 'PROGRESS', id, timestamp, progress, duration: video.duration })
+      .catch(() => {
+        previous = undefined;
+      });
+  }
+  function event(e) {
+    if (e.target !== player() || videoId(location.href) !== id) return;
+    source = e.target;
+    save(e.type !== 'timeupdate');
+  }
+  const events = ['timeupdate', 'pause', 'ended'];
+  events.forEach((name) => document.addEventListener(name, event, true));
+  return () => {
+    events.forEach((name) => document.removeEventListener(name, event, true));
+    save(true);
+  };
+}
+function stop() {
+  generation++;
+  clearTimeout(pending);
+  stopProgress?.();
+  stopProgress = null;
+  activeId = null;
+}
+function trackNavigation() {
+  const id = videoId(location.href);
+  if (id === activeId) return;
+  stop();
+  activeId = id;
+  if (!id) return;
+  const current = generation;
+  let deadline = Date.now() + 15000;
+  async function capture() {
+    if (current !== generation || id !== videoId(location.href) || Date.now() > deadline) return;
+    const data = details(id);
+    // A season recap can use the same /watch/ URL as the episode.
+    if (
+      data &&
+      ((/前情提要|前情回顾|前情回顧|\brecap\b/i.test(data.title) && !data.episode) ||
+        document.querySelector('[data-uia*="skip-recap"]'))
+    ) {
+      deadline = Date.now() + 15000;
+      pending = setTimeout(capture, 1000);
+      return;
     }
-});
+    if (data) {
+      try {
+        const result = await chrome.runtime.sendMessage({ type: 'SAVE_NETFLIX_HISTORY', data });
+        if (current !== generation) return;
+        if (result?.success) {
+          stopProgress = follow(id, result.timestamp);
+          return;
+        }
+      } catch {
+        if (!chrome.runtime?.id) return;
+      }
+    }
+    if (current === generation && Date.now() < deadline) pending = setTimeout(capture, 1000);
+  }
+  pending = setTimeout(capture, 1000);
+}
+window.navigation.addEventListener('currententrychange', trackNavigation);
+window.addEventListener('pagehide', stop);
+window.addEventListener('pageshow', trackNavigation);
+trackNavigation();

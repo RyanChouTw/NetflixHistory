@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-TW">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Netflix History · 1.1 介面草圖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font: 14px/1.6 system-ui;
+      color: #202126;
+      background: #f4f5f7;
+      margin: 0;
+    }
+    main {
+      max-width: 1000px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    section,
+    aside {
+      background: white;
+      border: 1px solid #dedfe4;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 20px;
+    }
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 15px;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    header,
+    article,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+    }
+    header b,
+    em {
+      color: #c40c20;
+      font-style: normal;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      background: #fff;
+      color: inherit;
+      border: 1px solid #dadce2;
+      border-radius: 7px;
+      padding: 6px 10px;
+    }
+    input {
+      width: 100%;
+      margin: 12px 0;
+    }
+    nav {
+      gap: 22px;
+      border-bottom: 1px solid #ddd;
+    }
+    nav strong {
+      border-bottom: 2px solid #d30920;
+      padding: 9px 0;
+    }
+    article {
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+    article div {
+      flex: 1;
+    }
+    small,
+    p {
+      color: #646875;
+      font-size: 13px;
+    }
+    i {
+      width: 100px;
+      aspect-ratio: 16/10;
+      background: linear-gradient(132deg, #142838, #508992);
+      color: white;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      font-style: normal;
+    }
+    article:nth-of-type(2) i {
+      background: linear-gradient(45deg, #392439, #b24a28);
+    }
+    article:nth-of-type(3) i {
+      background: #646875;
+    }
+    progress {
+      width: 90px;
+      accent-color: #d30920;
+      height: 7px;
+    }
+    footer {
+      margin-top: 14px;
+    }
+    .popup {
+      max-width: 440px;
+    }
+    .popup article {
+      gap: 8px;
+    }
+    .popup i {
+      width: 76px;
+    }
+    .popup button {
+      border: none;
+      padding: 4px;
+    }
+    .wide {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+    }
+    aside {
+      align-self: start;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+    }
+    label select {
+      float: right;
+    }
+    label {
+      line-height: 38px;
+    }
+    aside button {
+      margin-top: 12px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 20px 0;
+    }
+    .red {
+      background: #bc1023;
+      color: white;
+      border: none;
+    }
+    [data-id] {
+      position: relative;
+    }
+    .show [data-id]:before {
+      content: attr(data-id);
+      position: absolute;
+      top: -9px;
+      left: -5px;
+      color: white;
+      background: #334051;
+      font: bold 11px system-ui;
+      padding: 1px 4px;
+      border-radius: 4px;
+      z-index: 1;
+    }
+    @media (max-width: 840px) {
+      .wide {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <main>
+    <p>Netflix History　/　1.1.0　 ·　按 Ctrl + Shift + D 顯示元件編號</p>
+    <h2>工具列彈窗</h2>
+    <section class="popup" data-id="P1">
+      <header data-id="P2">
+        <h1><b>Netflix</b> 觀看紀錄</h1>
+        <a href="#full">完整頁面 ↗</a>
+      </header>
+      <div data-id="P3"><input placeholder="搜尋片名、季數或集名" /></div>
+      <nav data-id="P4"><strong>觀看紀錄</strong>收藏</nav>
+      <article data-id="P5">
+        <i>▶</i>
+        <div>
+          <h3>潮汐之城</h3>
+          <p>第 2 季 · 第 3 集　歸途</p>
+          <small>2026/12/27</small><br /><progress value="62" max="100"></progress> 62%
+        </div>
+        <button>♥</button><button>刪除</button>
+      </article>
+      <article data-id="P6">
+        <i>▶</i>
+        <div>
+          <h3>遠方的信</h3>
+          <p></p>
+          <small>2026/12/26</small><br /><progress value="25" max="100"></progress> 25%
+        </div>
+        <button>♡</button><button>刪除</button>
+      </article>
+      <article data-id="P7">
+        <i>搜尋</i>
+        <div>
+          <h3>夜行列車</h3>
+          <p>匯入紀錄</p>
+          <small>2026/12/25</small>
+        </div>
+        <button>♡</button><button>刪除</button>
+      </article>
+    </section>
+    <h2 id="full">完整頁面</h2>
+    <div class="wide">
+      <section data-id="L1">
+        <header>
+          <h1><b>Netflix</b> 觀看紀錄</h1>
+        </header>
+        <div data-id="L3"><input placeholder="搜尋片名、季數或集名" /></div>
+        <nav data-id="L4"><strong>觀看紀錄</strong>收藏</nav>
+        <article data-id="L5">
+          <i>▶</i>
+          <div>
+            <h3>潮汐之城</h3>
+            <p>第 2 季 · 第 3 集　歸途</p>
+            <small>2026/12/27</small><br /><progress value="62" max="100"></progress> 62%
+          </div>
+          <button>♥</button><button>刪除</button>
+        </article>
+        <article data-id="L6">
+          <i>▶</i>
+          <div>
+            <h3>遠方的信</h3>
+            <p></p>
+            <small>2026/12/26</small><br /><progress value="25" max="100"></progress> 25%
+          </div>
+          <button>♡</button><button>刪除</button>
+        </article>
+        <article data-id="L7">
+          <i>搜尋</i>
+          <div>
+            <h3>夜行列車</h3>
+            <p>匯入紀錄</p>
+            <small>2026/12/25</small>
+          </div>
+          <button>♡</button><button>刪除</button>
+        </article>
+      </section>
+      <aside data-id="S1">
+        <h3>匯入 Netflix 觀影記錄</h3>
+        <p>從 Netflix 觀影記錄下載 CSV，在本機預覽後匯入。</p>
+        <button>選取 CSV</button>
+        <hr />
+        <h3 data-id="S2">保留設定</h3>
+        <label
+          >最多保留<select>
+            <option>100 筆</option>
+          </select></label
+        ><label
+          >自動清除<select>
+            <option>關閉</option>
+          </select></label
+        ><button class="red">儲存設定</button>
+        <hr />
+        <p>刪除紀錄不影響收藏。</p>
+        <button data-id="S3"><em>清除全部紀錄</em></button>
+      </aside>
+    </div>
+    <h2>確認視窗示例</h2>
+    <section data-id="D1">
+      <h3>匯入預覽</h3>
+      <p>可加入 32 筆，重複 2 筆，格式錯誤 1 筆。匯入後將依上限移除最舊的 4 筆。</p>
+      <p>缺少影片 ID 的項目會提供 Netflix 搜尋連結。</p>
+      <footer><button>取消</button><button class="red">確認匯入</button></footer>
+    </section>
+  </main>
+  <script>
+    addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.code === 'KeyD') {
+        e.preventDefault();
+        document.body.classList.toggle('show');
+      }
+    });
+  </script>
+</html>

@@ -1,59 +1,161 @@
 {
-  "extensionName": {
+  "progress": {
+    "message": "Playback progress"
+  },
+  "locale": {
+    "message": "en"
+  },
+  "name": {
     "message": "Netflix History Tracker"
   },
-  "extensionDescription": {
-    "message": "Track your Netflix viewing history"
+  "description": {
+    "message": "Track Netflix history locally with covers, seasons, episodes and progress. Search, save favorites, import CSV and set retention."
   },
-  "netflixHistory": {
+  "heading": {
     "message": "Netflix History"
   },
-  "noViewingHistory": {
-    "message": "No viewing history available"
+  "empty": {
+    "message": "No viewing history yet"
   },
-  "playVideo": {
+  "play": {
     "message": "Play video"
   },
-  "playVideoError": {
-    "message": "Error playing video, please try again later"
+  "watch": {
+    "message": "Watch video"
   },
-  "generalError": {
-    "message": "An error occurred, please refresh and try again"
+  "playError": {
+    "message": "Could not open the video. Please try again."
   },
-  "initializationFailed": {
-    "message": "Initialization failed"
+  "loadError": {
+    "message": "Could not load history. Please try again."
   },
-  "extensionInactive": {
-    "message": "Extension is inactive"
+  "expand": {
+    "message": "Full page ↗"
   },
-  "getVideoInfoFailed": {
-    "message": "Failed to get video information"
+  "search": {
+    "message": "Search titles, seasons or episodes"
   },
-  "videoInfoSaved": {
-    "message": "Video information saved"
+  "recent": {
+    "message": "History"
   },
-  "saveVideoInfoFailed": {
-    "message": "Failed to save video information"
+  "favorites": {
+    "message": "Favorites"
   },
-  "startCapturingNetflixInfo": {
-    "message": "Starting to capture Netflix information..."
+  "addFavorite": {
+    "message": "Add to favorites"
   },
-  "captureInfoError": {
-    "message": "Error occurred while capturing information"
+  "removeFavorite": {
+    "message": "Remove from favorites"
   },
-  "urlChangedToWatchPage": {
-    "message": "URL changed to watch page"
+  "emptyFavorites": {
+    "message": "No favorites yet"
   },
-  "newVideoPlayDetected": {
-    "message": "New video play detected"
+  "noMatch": {
+    "message": "No matching titles"
   },
-  "videoPlayEventDetected": {
-    "message": "Video play event detected"
+  "remove": {
+    "message": "Delete"
   },
-  "initialPageIsWatchPage": {
-    "message": "Initial page is watch page"
+  "deleteTitle": {
+    "message": "Delete this viewing record?"
   },
-  "cleanupResources": {
-    "message": "Cleaning up resources..."
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "settings": {
+    "message": "Retention settings"
+  },
+  "save": {
+    "message": "Save settings"
+  },
+  "saved": {
+    "message": "Settings saved"
+  },
+  "limit": {
+    "message": "Maximum records"
+  },
+  "days": {
+    "message": "Auto-delete older records"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "dayCount": {
+    "message": "$1 days"
+  },
+  "clear": {
+    "message": "Clear all history"
+  },
+  "clearHint": {
+    "message": "Favorites stay saved without viewing dates or progress when history is removed."
+  },
+  "removed": {
+    "message": "Existing records to remove: $1. This cannot be undone."
+  },
+  "cleared": {
+    "message": "History cleared"
+  },
+  "importHeading": {
+    "message": "Import Netflix history"
+  },
+  "importHelp": {
+    "message": "Download your viewing activity from Netflix. Preview a UTF-8 CSV up to 5 MB locally before importing."
+  },
+  "guide": {
+    "message": "How to download ↗"
+  },
+  "order": {
+    "message": "Date order for year-last dates"
+  },
+  "mdy": {
+    "message": "Month / day / year"
+  },
+  "dmy": {
+    "message": "Day / month / year"
+  },
+  "choose": {
+    "message": "Choose CSV"
+  },
+  "preview": {
+    "message": "Import preview"
+  },
+  "apply": {
+    "message": "Import"
+  },
+  "summary": {
+    "message": "New: $1 · Duplicates: $2 · Invalid: $3 · Outside retention: $4"
+  },
+  "searchNote": {
+    "message": "Titles without a video ID open in Netflix search."
+  },
+  "find": {
+    "message": "Search Netflix"
+  },
+  "imported": {
+    "message": "Imported $1 records"
+  },
+  "csvError": {
+    "message": "Check the CSV size, encoding, title and date columns."
+  },
+  "failed": {
+    "message": "Could not save. Refresh and try again."
+  },
+  "changed": {
+    "message": "History changed. Review the changes again."
+  },
+  "brand": {
+    "message": "Netflix"
+  },
+  "noRemoval": {
+    "message": "No existing records will be removed."
+  },
+  "seasonLabel": {
+    "message": "Season $1"
+  },
+  "episodeLabel": {
+    "message": "Episode $1"
   }
 }

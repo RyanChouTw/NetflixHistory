@@ -1,59 +1,161 @@
 {
-  "extensionName": {
+  "progress": {
+    "message": "播放進度"
+  },
+  "locale": {
+    "message": "zh-TW"
+  },
+  "name": {
     "message": "Netflix History Tracker"
   },
-  "extensionDescription": {
-    "message": "追蹤 Netflix 觀看紀錄"
+  "description": {
+    "message": "自動在本機記錄 Netflix 電影和影集，顯示封面、季集與播放進度。可搜尋片名、收藏影片、匯入觀影紀錄，並設定保留筆數與自動清除期限。"
   },
-  "netflixHistory": {
-    "message": "Netflix History"
+  "heading": {
+    "message": "Netflix 觀看紀錄"
   },
-  "noViewingHistory": {
+  "empty": {
     "message": "尚無觀看紀錄"
   },
-  "playVideo": {
+  "play": {
     "message": "播放影片"
   },
-  "playVideoError": {
-    "message": "播放影片時發生錯誤，請稍後再試"
+  "watch": {
+    "message": "觀看影片"
   },
-  "generalError": {
-    "message": "發生錯誤，請重新整理後再試"
+  "playError": {
+    "message": "無法開啟影片，請稍後再試。"
   },
-  "initializationFailed": {
-    "message": "初始化失敗"
+  "loadError": {
+    "message": "無法載入觀看紀錄，請稍後再試。"
   },
-  "extensionInactive": {
-    "message": "擴充功能已失效"
+  "expand": {
+    "message": "完整頁面 ↗"
   },
-  "getVideoInfoFailed": {
-    "message": "取得影片資訊失敗"
+  "search": {
+    "message": "搜尋片名、季數或集名"
   },
-  "videoInfoSaved": {
-    "message": "影片資訊已儲存"
+  "recent": {
+    "message": "觀看紀錄"
   },
-  "saveVideoInfoFailed": {
-    "message": "儲存影片資訊失敗"
+  "favorites": {
+    "message": "收藏"
   },
-  "startCapturingNetflixInfo": {
-    "message": "開始擷取 Netflix 資訊..."
+  "addFavorite": {
+    "message": "加入收藏"
   },
-  "captureInfoError": {
-    "message": "擷取資訊時發生錯誤"
+  "removeFavorite": {
+    "message": "取消收藏"
   },
-  "urlChangedToWatchPage": {
-    "message": "URL 已變更至觀看頁面"
+  "emptyFavorites": {
+    "message": "尚無收藏"
   },
-  "newVideoPlayDetected": {
-    "message": "檢測到新的影片播放"
+  "noMatch": {
+    "message": "找不到相符的影片"
   },
-  "videoPlayEventDetected": {
-    "message": "檢測到影片播放事件"
+  "remove": {
+    "message": "刪除"
   },
-  "initialPageIsWatchPage": {
-    "message": "初始頁面為觀看頁面"
+  "deleteTitle": {
+    "message": "刪除這筆觀看紀錄？"
   },
-  "cleanupResources": {
-    "message": "清理資源..."
+  "cancel": {
+    "message": "取消"
+  },
+  "confirm": {
+    "message": "確認"
+  },
+  "settings": {
+    "message": "保留設定"
+  },
+  "save": {
+    "message": "儲存設定"
+  },
+  "saved": {
+    "message": "設定已儲存"
+  },
+  "limit": {
+    "message": "最多保留"
+  },
+  "days": {
+    "message": "自動清除舊紀錄"
+  },
+  "off": {
+    "message": "關閉"
+  },
+  "dayCount": {
+    "message": "$1 天"
+  },
+  "clear": {
+    "message": "清除全部紀錄"
+  },
+  "clearHint": {
+    "message": "刪除紀錄後仍會保留收藏，但不保留觀看時間與進度。"
+  },
+  "removed": {
+    "message": "將移除 $1 筆既有紀錄，無法復原。"
+  },
+  "cleared": {
+    "message": "已清除觀看紀錄"
+  },
+  "importHeading": {
+    "message": "匯入 Netflix 觀影記錄"
+  },
+  "importHelp": {
+    "message": "請從 Netflix 下載觀影記錄。匯入前會在本機預覽 UTF-8 CSV，檔案上限為 5 MB。"
+  },
+  "guide": {
+    "message": "下載說明 ↗"
+  },
+  "order": {
+    "message": "年份在最後時的日期順序"
+  },
+  "mdy": {
+    "message": "月／日／年"
+  },
+  "dmy": {
+    "message": "日／月／年"
+  },
+  "choose": {
+    "message": "選取 CSV"
+  },
+  "preview": {
+    "message": "匯入預覽"
+  },
+  "apply": {
+    "message": "確認匯入"
+  },
+  "summary": {
+    "message": "可加入 $1 筆，重複 $2 筆，格式錯誤 $3 筆，超出保留範圍 $4 筆。"
+  },
+  "searchNote": {
+    "message": "缺少影片 ID 的項目會開啟 Netflix 搜尋。"
+  },
+  "find": {
+    "message": "搜尋 Netflix"
+  },
+  "imported": {
+    "message": "已匯入 $1 筆紀錄"
+  },
+  "csvError": {
+    "message": "請檢查 CSV 大小、編碼、片名和日期欄位。"
+  },
+  "failed": {
+    "message": "無法儲存，請重新整理後再試。"
+  },
+  "changed": {
+    "message": "紀錄已變動，請重新預覽。"
+  },
+  "brand": {
+    "message": "Netflix"
+  },
+  "noRemoval": {
+    "message": "不會移除既有紀錄。"
+  },
+  "seasonLabel": {
+    "message": "第 $1 季"
+  },
+  "episodeLabel": {
+    "message": "第 $1 集"
   }
 }
