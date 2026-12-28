@@ -8,7 +8,7 @@ Find recent Netflix titles from the Chrome toolbar. Open the full page to search
 
 The extension records a title when the player page identifies it, even if playback never starts. People sharing a Chrome profile share the list. Artwork and episode information may be requested from Netflix. History and CSV processing stay on the device.
 
-To load the source, enable developer mode in Chrome Extensions, choose Load unpacked and select the repository root. Refresh any open Netflix tabs. The runtime lives in `src/`. No compilation or external runtime packages are required.
+To load the source, enable developer mode in Chrome Extensions, choose Load unpacked and select the repository root. Refresh any open Netflix tabs. The runtime lives in `src/`. No compilation or external runtime packages are required. The [store assets](store/) are reference images from an earlier version and are excluded from the extension package.
 
 ## 繁體中文
 
@@ -41,6 +41,8 @@ To load the source, enable developer mode in Chrome Extensions, choose Load unpa
 - 自 1.0.1 起，會在下一次成功儲存觀看紀錄時簡化有效舊網址並移除舊圖示。保留標題、ID、時間與相對順序，重看的影片依原規則更新。無法驗證的紀錄不顯示，仍受清單容量上限限制。
 
 ## 開發
+
+WSL Ubuntu 的開發目錄為 `~/projects/hypertec/NetflixHistory`。從 Windows 檔案總管開啟 `\\wsl.localhost\Ubuntu\home\ryan\projects\hypertec\NetflixHistory`。舊版商店宣傳圖與截圖放在 [store/](store/)，不納入擴充功能套件。
 
 參閱 [產品範圍](PRODUCT.md)、[操作與測試](AGENTS.md) 和 [決策紀錄](docs/ADR/README.md)。
 
